@@ -9,11 +9,11 @@
 **Principe étudié :** LSP (Liskov Substitution Principle)  
 **Technologie :** Java 17, Spring Boot 4.0.8  
 **Membres de l'équipe :**
-- [Nom Étudiant 1]
-- [Nom Étudiant 2]
+- Rim Guesmi
+- Sabeur Arfaoui
 
-**Établissement :** [À compléter]  
-**Date de remise :** [À compléter]
+**Établissement :** Esprit
+
 
 ---
 

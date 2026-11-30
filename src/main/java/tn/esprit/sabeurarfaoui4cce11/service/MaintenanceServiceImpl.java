@@ -3,8 +3,11 @@ package tn.esprit.sabeurarfaoui4cce11.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.sabeurarfaoui4cce11.domain.Maintenance;
+import tn.esprit.sabeurarfaoui4cce11.domain.Vehicule;
+import tn.esprit.sabeurarfaoui4cce11.dto.MaintenanceDTO;
 import tn.esprit.sabeurarfaoui4cce11.exception.ResourceNotFoundException;
 import tn.esprit.sabeurarfaoui4cce11.repository.IMaintenanceRepository;
+import tn.esprit.sabeurarfaoui4cce11.repository.IVehiculeRepository;
 
 import java.util.List;
 
@@ -13,6 +16,7 @@ import java.util.List;
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
     private final IMaintenanceRepository maintenanceRepository;
+    private final IVehiculeRepository vehiculeRepository;
 
     @Override
     public Maintenance create(Maintenance maintenance) {
@@ -71,5 +75,17 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new ResourceNotFoundException("Maintenance", id);
         }
         maintenanceRepository.deleteById(id);
+    }
+
+    @Override
+    public Maintenance affecterMaintenanceAVehicule(MaintenanceDTO dto) {
+        Maintenance maintenance = maintenanceRepository.findById(dto.getIdMaintenance())
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", dto.getIdMaintenance()));
+        
+        Vehicule vehicule = vehiculeRepository.findById(dto.getIdVehicule())
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", dto.getIdVehicule()));
+        
+        maintenance.setVehicule(vehicule);
+        return maintenanceRepository.save(maintenance);
     }
 }
