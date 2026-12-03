@@ -32,13 +32,7 @@ public class VehiculeServicesImpl implements IVehiculeService {
     @Override
     public Vehicule create(Vehicule vehicule) {
         if (vehicule.getIdVehicule() != null) {
-            throw new IllegalArgumentException(
-                    "Un nouveau véhicule ne doit pas avoir d'identifiant");
-        }
-        if (vehicule.getTarifJournalier() != null && 
-            vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException(
-                    "Le tarif journalier ne peut pas être négatif");
+            throw new IllegalArgumentException("Un nouveau véhicule ne doit pas avoir d'identifiant");
         }
         return vehiculeRepository.save(vehicule);
     }
@@ -71,10 +65,6 @@ public class VehiculeServicesImpl implements IVehiculeService {
             existant.setCategorie(vehicule.getCategorie());
         }
         if (vehicule.getTarifJournalier() != null) {
-            if (vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {
-                throw new IllegalArgumentException(
-                        "Le tarif journalier ne peut pas être négatif");
-            }
             existant.setTarifJournalier(vehicule.getTarifJournalier());
         }
         if (vehicule.getStatut() != null) {
