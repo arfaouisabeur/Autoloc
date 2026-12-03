@@ -24,7 +24,6 @@ public interface VehiculeMapper {
     List<VehiculeResumeDTO> toResumeDtoList(List<Vehicule> vehicules);
 
     @Mapping(target = "idVehicule", ignore = true)
-    @Mapping(target = "statut", constant = "DISPONIBLE")
     @Mapping(target = "agence", ignore = true)
     @Mapping(target = "equipements", ignore = true)
     @Mapping(target = "maintenances", ignore = true)
